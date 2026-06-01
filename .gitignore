@@ -1,0 +1,85 @@
+# ─── build artifacts ────────────────────────────────
+*.exe
+*.dll
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.suo
+*.user
+*.ncb
+*.idb
+*.sbr
+*.aps
+*.tlog
+build/
+out/
+bin/
+Debug/
+Release/
+x64/
+x86/
+
+# ─── MSVC IDE garbage ──────────────────────────────
+.vs/
+.vscode/
+ipch/
+
+# ─── secrets / keys — NEVER commit ─────────────────
+*.pem
+*.key
+*.pfx
+*.p12
+server_ecdsa_private*
+*_private.*
+secrets/
+.env
+.env.local
+.env.production
+
+# ─── license / user data ───────────────────────────
+license.key
+license.db
+config.ini
+*.hwid
+hwid_list.txt
+banlist.txt
+license_keys.txt
+sales_log.csv
+
+# ─── logs / temp ───────────────────────────────────
+*.log
+diag.log
+discord.log
+sofa.log
+crash_*.dmp
+*.tmp
+
+# ─── backups / packages ────────────────────────────
+backup_*/
+payload_*.zip
+stage_*/
+*.bak
+*.bak.*
+*.old
+*.orig
+~$*
+
+# ─── OS junk ──────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+.DS_Store
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─── deps / vendor ────────────────────────────────
+node_modules/
+package-lock.json
+yarn.lock
+
+# ─── tooling / IDE ────────────────────────────────
+.idea/
+*.swp
+*.swo
+*~

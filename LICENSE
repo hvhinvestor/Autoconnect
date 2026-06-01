@@ -1,0 +1,70 @@
+AutoConnect — Proprietary License
+Copyright (c) 2026 AutoConnect Author. All rights reserved.
+
+═════════════════════════════════════════════════════════════════════════
+  THIS SOFTWARE IS NOT OPEN SOURCE.
+═════════════════════════════════════════════════════════════════════════
+
+The source code in this repository is published for the following purposes
+only:
+  • Portfolio / demonstration of the original author's work
+  • Backup and version history
+  • Educational reference for legitimate reverse-engineering defense research
+
+You are NOT granted any of the following without prior written permission
+from the copyright holder:
+
+  1. Right to copy, modify, merge, publish, distribute, sublicense, or sell
+     copies of the Software or its source code.
+
+  2. Right to use the Software, in whole or in part, in any product,
+     service, or derivative work — whether commercial or non-commercial.
+
+  3. Right to reverse-engineer, decompile, disassemble, or otherwise attempt
+     to derive the source code of compiled binaries produced from this code.
+
+  4. Right to remove or alter any copyright, trademark, or proprietary
+     notices.
+
+  5. Right to use the cryptographic obfuscation, anti-debug, anti-tamper, or
+     other protection techniques in malicious software (malware, RATs,
+     stealers, miners, etc.). These techniques are dual-use and published
+     here for defensive context only.
+
+──────────────────────────────────────────────────────────────────────────
+ No-warranty disclaimer
+──────────────────────────────────────────────────────────────────────────
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+──────────────────────────────────────────────────────────────────────────
+ Use of the Software
+──────────────────────────────────────────────────────────────────────────
+
+The Software interacts with third-party services (Discord, Sofa.pub,
+matchmaking platforms, Counter-Strike 2). Use of the Software MAY violate
+the Terms of Service of those platforms. The author assumes no responsibility
+for account bans, suspensions, monetary loss, or legal consequences arising
+from such use. End users use the Software at their own risk.
+
+──────────────────────────────────────────────────────────────────────────
+ Circumvention is unauthorised access
+──────────────────────────────────────────────────────────────────────────
+
+Attempting to circumvent the license check, HWID binding, or any other
+access control mechanism in the Software constitutes unauthorised access
+under applicable computer-misuse laws (e.g. UK Computer Misuse Act 1990,
+US Computer Fraud and Abuse Act 18 U.S.C. § 1030).
+
+──────────────────────────────────────────────────────────────────────────
+ Contact
+──────────────────────────────────────────────────────────────────────────
+
+For licensing inquiries: contact via repository owner's GitHub profile.
+
+═════════════════════════════════════════════════════════════════════════

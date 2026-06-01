@@ -1,0 +1,152 @@
+================================================================
+  PUBLISH TO GITHUB — пошаговые инструкции
+================================================================
+
+
+⚠ ВАЖНО ПЕРЕД ПУШЕМ ⚠
+─────────────────────────────────────────────────────────────
+
+1. ЭТО ПЛАТНЫЙ ПРОДУКТ. Публичный репозиторий = люди скачают исходники
+   и не будут покупать. РЕКОМЕНДУЮ private repo:
+
+      Создавая репо на GitHub → Settings → Visibility: PRIVATE
+
+2. Selfbot / Discord ToS — Discord может выпускать DMCA на репо
+   которые публикуют selfbot tooling. Будь готов получить strike.
+
+3. Финальная проверка — нет ли секретов в файлах:
+
+      cd "C:\Users\cocac\Desktop\AutoConnect_GitHub"
+      :: должно вернуть ПУСТОТУ (никаких .pem/.key):
+      dir /s /b *.pem *.key 2>nul
+      :: должно вернуть ПУСТОТУ:
+      findstr /s /n "BEGIN PRIVATE" *.cpp *.hpp *.md *.js
+
+
+СПОСОБ 1: через GitHub Desktop (для не-программистов)
+─────────────────────────────────────────────────────────────
+
+1. Скачай GitHub Desktop: https://desktop.github.com/
+2. File → New repository → "Local path": C:\Users\cocac\Desktop\AutoConnect_GitHub
+3. Repository name: AutoConnect
+4. Description: "Native C++ CS2 autoconnector with anti-RE / streaming runtime"
+5. Initialize with README: ОТКЛЮЧИ (у нас уже есть README.md)
+6. Git ignore: оставь None (у нас уже есть .gitignore)
+7. License: оставь None (у нас уже свой LICENSE)
+8. Жми "Create repository"
+9. Жми "Publish repository" (вверху справа)
+10. ✅ Поставь галку "Keep this code private"  ← ОБЯЗАТЕЛЬНО
+11. "Publish repository"
+
+Готово — репо появится у тебя на GitHub.
+
+
+СПОСОБ 2: через командную строку git (для прогеров)
+─────────────────────────────────────────────────────────────
+
+1. Установи git: https://git-scm.com/download/win
+   (или через winget: winget install Git.Git)
+
+2. Открой cmd, перейди в папку:
+
+      cd "C:\Users\cocac\Desktop\AutoConnect_GitHub"
+
+3. Настрой имя/email (один раз на машину, если ещё не делал):
+
+      git config --global user.name "Твоё имя"
+      git config --global user.email "твой@email.com"
+
+4. Инициализируй репо:
+
+      git init
+      git add .
+      git status                                  :: проверь что НЕ попало секретов
+      git commit -m "initial commit"
+
+5. Создай ПРИВАТНЫЙ репо на GitHub.com:
+   - https://github.com/new
+   - Repository name: AutoConnect
+   - Visibility: PRIVATE                          ← ВАЖНО
+   - Не создавай с README / .gitignore / LICENSE (у нас уже есть)
+
+6. Подключи и запушь:
+
+      git remote add origin https://github.com/ТВОЙ_НИК/AutoConnect.git
+      git branch -M main
+      git push -u origin main
+
+7. Введи GitHub username и personal access token (НЕ пароль).
+   Token создаётся тут: https://github.com/settings/tokens
+   - Generate new token (classic)
+   - Scope: repo
+   - Скопируй сразу — больше не покажет
+
+
+СПОСОБ 3: через GitHub web UI (drag-and-drop, без git)
+─────────────────────────────────────────────────────────────
+
+1. Создай private repo на GitHub.com (см. шаг 5 выше)
+2. На странице репо → Add file → Upload files
+3. Drag-and-drop ВСЁ из C:\Users\cocac\Desktop\AutoConnect_GitHub
+4. Commit changes
+
+Минус: web UI ограничен ~100 файлами за раз, у тебя ~70 — лезет.
+
+
+ПОСЛЕ ПУШЕМ — ОБЯЗАТЕЛЬНО
+─────────────────────────────────────────────────────────────
+
+1. Проверить что репо ПРИВАТНЫЙ:
+   github.com/ТВОЙ_НИК/AutoConnect → Settings → Danger Zone
+   Должно быть "This repository is currently private"
+
+2. Включить Secret scanning (если репо приватный, GitHub бесплатно сканирует):
+   Settings → Code security → Secret scanning → Enable
+
+3. Проверить что .pem/.key файлов нет в репо:
+   github.com/ТВОЙ_НИК/AutoConnect → нажать на каждую папку → визуально
+
+4. (опционально) Создать .github/dependabot.yml если используешь Node deps в server/
+
+
+ОБНОВЛЕНИЕ КОДА В БУДУЩЕМ
+─────────────────────────────────────────────────────────────
+
+После первого пуша, чтобы залить новые изменения:
+
+      cd "C:\Users\cocac\Desktop\AutoConnect_GitHub"
+      :: скопируй свежие файлы из _build\native_src если что-то поменял
+      git add .
+      git commit -m "your change description"
+      git push
+
+Или через GitHub Desktop: Fetch origin → Commit → Push origin.
+
+
+ЕСЛИ ОПУБЛИКОВАЛ СЛУЧАЙНО ПУБЛИЧНО + СОДЕРЖИТ СЕКРЕТЫ
+─────────────────────────────────────────────────────────────
+
+КРИТИЧЕСКАЯ ОШИБКА — секрет уже в git history даже после удаления файла.
+
+ШАГИ:
+1. Сразу сделать репо приватным (Settings → Change visibility)
+2. ROTATE все скомпрометированные секреты немедленно:
+   - Регенерировать ECDSA keypair (см. docs/DEPLOY_ECDSA.md)
+   - Обновить публичный ключ в src/license.cpp
+   - Перебилдить launcher + runtime
+   - Replace private key на сервере /opt/hvhq-license/server_ecdsa_private.pem
+   - Restart hvhq-license сервис
+3. Удалить из git history через git-filter-repo:
+   pip install git-filter-repo
+   git filter-repo --invert-paths --path=path/to/secret/file --force
+   git push --force
+4. Запросить у GitHub удаление кешей:
+   https://docs.github.com/en/site-policy/content-removal-policies
+
+
+КОНТАКТЫ ПРИ ВОПРОСАХ
+─────────────────────────────────────────────────────────────
+
+GitHub Docs: https://docs.github.com
+GitHub Desktop guide: https://docs.github.com/en/desktop
+Git basics: https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
